@@ -2,192 +2,332 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>맨즈 케어 노트 | 바쁜 30·50대 남성을 위한 데일리 루틴 가이드</title>
-  <meta name="description" content="일상 컨디션 관리, 휴식, 수면, 그리고 집에서 가볍게 실천하는 하루 3분 남성 데일리 케어 루틴을 정리했습니다." />
-  <meta property="og:title" content="맨즈 케어 노트 | 하루 3분 남성 데일리 케어 루틴" />
-  <meta property="og:description" content="바쁜 30·50대 남성을 위한 컨디션 관리 습관 가이드" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>맨즈 케어</title>
+  <meta name="description" content="언제까지 계속 먹고 바르실건가요? 일상 속 홈 케어 루틴 안내." />
+  <meta property="og:title" content="맨즈 케어" />
+  <meta property="og:description" content="먹거나 바르지 않고도 이어가는 데일리 케어" />
   <meta property="og:type" content="article" />
   <style>
     :root {
-      --bg: #f5f4f0;
+      --dark: #121418;
+      --paper: #f6f5f1;
       --card: #ffffff;
-      --ink: #1b2430;
-      --muted: #5d6774;
-      --accent: #25527a;
-      --line: #e4e2dc;
+      --ink: #1a1d22;
+      --muted: #4b525e;
+      --line: #e5e3dc;
+      --red: #e53935;
+      --red-bright: #ff4d4f;
+      --amber: #fbbf24;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0d0f13;
       color: var(--ink);
-      line-height: 1.72;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
       -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
     }
-    .wrap {
-      max-width: 680px;
+
+    .page {
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      background: var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
     }
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      color: var(--muted);
+
+    /* TOP DARK HERO */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 40px 24px 36px;
+    }
+    .brand {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #8b93a1;
       font-weight: 600;
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: #e9f0f6;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin: 26px 0 12px;
+    .accent-bar {
+      width: 34px;
+      height: 3px;
+      background: var(--red);
+      margin: 12px auto 34px;
+      border-radius: 2px;
     }
-    h1 {
+    .hero h1 {
       font-size: 30px;
-      line-height: 1.32;
-      margin: 0 0 14px;
+      line-height: 1.38;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .hero .down-tri {
+      display: inline-block;
+      margin-top: 28px;
+      color: #6b7280;
+      font-size: 14px;
+      animation: softFloat 2.2s ease-in-out infinite;
+    }
+
+    /* BODY */
+    .body {
+      padding: 36px 24px 44px;
+      text-align: center;
+    }
+
+    .quote-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 20px;
+      margin-bottom: 34px;
+    }
+    .quote-card .q-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
-    .lead {
-      font-size: 17px;
+    .quote-card .q-sub {
+      font-size: 18px;
       color: var(--muted);
-      margin: 0 0 28px;
+      font-weight: 500;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px 22px;
-      margin-bottom: 18px;
+    .quote-card .q-sub strong {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 20px;
     }
-    .card h2 {
-      font-size: 19px;
-      margin: 0 0 10px;
-      letter-spacing: -0.01em;
-    }
-    .card p {
-      margin: 0 0 10px;
-      font-size: 15.5px;
-    }
-    .card p:last-child { margin-bottom: 0; }
-    .step-num {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      line-height: 24px;
-      text-align: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      margin-right: 8px;
-      vertical-align: 1px;
-    }
-    .cta-box {
-      background: var(--ink);
-      color: #fff;
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-      margin-top: 28px;
-    }
-    .cta-box h2 {
-      margin: 0 0 8px;
-      font-size: 21px;
-      letter-spacing: -0.01em;
-    }
-    .cta-box p {
-      margin: 0 0 20px;
-      font-size: 15px;
-      color: #cfd6de;
-    }
-    .cta-btn {
-      display: inline-block;
-      width: 100%;
-      max-width: 360px;
-      padding: 15px 20px;
-      border-radius: 12px;
-      background: #ffffff;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .cta-btn:hover { background: #eef1f4; }
-    .foot {
-      margin-top: 28px;
-      font-size: 12.5px;
-      color: #8a929d;
-      text-align: center;
+
+    .statement {
+      font-size: 18px;
+      color: var(--muted);
       line-height: 1.6;
     }
-    @media (max-width: 480px) {
-      h1 { font-size: 25px; }
-      .card { padding: 20px 18px; }
+    .statement strong {
+      display: block;
+      font-size: 20px;
+      color: var(--dark);
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .divider {
+      width: 28px;
+      height: 1.5px;
+      background: #d0cec6;
+      margin: 26px auto;
+    }
+
+    .hook-box {
+      background: var(--dark);
+      border-radius: 18px;
+      padding: 24px 20px 26px;
+      margin: 34px 8px;
+      box-shadow: 0 12px 32px rgba(18, 20, 24, 0.16);
+    }
+    .hook-box .kicker {
+      font-size: 12px;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .hook-box .big {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--red-bright);
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+    }
+
+    .promise {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+    .promise strong {
+      display: block;
+      font-size: 22px;
+      color: var(--dark);
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    /* BOTTOM CTA */
+    .cta-section {
+      background: var(--dark);
+      border-top: 3px solid var(--red);
+      padding: 40px 24px 56px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-section .cta-copy {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .cta-arrow {
+      display: inline-block;
+      font-size: 36px;
+      color: var(--red-bright);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 20px;
+      animation: arrowBounce 1.15s ease-in-out infinite;
+    }
+
+    .product-link {
+      display: block;
+      position: relative;
+      width: 260px;
+      max-width: 78%;
+      margin: 0 auto;
+      border-radius: 22px;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      animation: boing 1.85s ease-in-out infinite;
+    }
+    .product-link::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 28px;
+      border: 2.5px solid rgba(255, 77, 79, 0.72);
+      pointer-events: none;
+      animation: pulseGlow 1.85s ease-in-out infinite;
+    }
+    .product-link::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 34px;
+      border: 2px solid rgba(255, 77, 79, 0.3);
+      pointer-events: none;
+      animation: pulseGlowOuter 1.85s ease-in-out infinite;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: #080a0e;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+    .product-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: grayscale(100%) brightness(0.75) contrast(1.25);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .product-link:active .product-card img {
+      transform: scale(0.97);
+      filter: grayscale(100%) brightness(0.92) contrast(1.3);
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(8, 10, 14, 0.12) 0%, rgba(8, 10, 14, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes boing {
+      0%, 100% { transform: translateY(0) scale(1); }
+      18% { transform: translateY(-9px) scale(1.03); }
+      32% { transform: translateY(3px) scale(0.985); }
+      46% { transform: translateY(-4px) scale(1.015); }
+      62% { transform: translateY(0) scale(1); }
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(9px); }
+    }
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      40% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes pulseGlowOuter {
+      0%, 100% { opacity: 0.12; transform: scale(0.99); }
+      40% { opacity: 0.52; transform: scale(1.06); }
+    }
+
+    @media (min-width: 520px) {
+      .hero h1 { font-size: 32px; }
+      .page { margin: 24px auto; border-radius: 24px; overflow: hidden; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="top-bar">
-      <span>맨즈 케어 노트</span>
-      <span>생활 루틴 가이드</span>
-    </div>
+  <main class="page">
+    <section class="hero">
+      <div class="brand">MEN'S CARE</div>
+      <div class="accent-bar"></div>
+      <h1>언제까지 계속<br />먹고 바르실건가요?</h1>
+      <span class="down-tri">▼</span>
+    </section>
 
-    <span class="badge">30·50대 컨디션 칼럼</span>
-    <h1>하루 3분,<br />남성 데일리 케어 습관 정리</h1>
-    <p class="lead">
-      바쁜 일정과 스트레스 때문에 자꾸 미루게 되는 컨디션 관리.
-      거창한 계획 대신 집에서 부담 없이 이어갈 수 있는 기본 루틴 3가지를 정리했습니다.
-    </p>
+    <section class="body">
+      <div class="quote-card">
+        <div class="q-title">저도 똑같았습니다</div>
+        <div class="q-sub">햇수로 따지면 <strong>9년</strong>입니다.</div>
+      </div>
 
-    <section class="card">
-      <h2><span class="step-num">1</span>수면과 휴식 리듬 맞추기</h2>
-      <p>
-        피로가 누적되면 몸의 긴장도가 올라가고 전반적인 밸런스가 무너지기 쉽습니다.
-        잠들기 전 30분만이라도 화면 보는 시간을 줄이고 가벼운 호흡으로 긴장을 풀어 보세요.
+      <p class="statement">
+        근본적인 해결법은
+        <strong>먹거나 바르지 않고도 가능해야합니다.</strong>
+      </p>
+
+      <div class="divider"></div>
+
+      <p class="statement">
+        지금까지 이거 하나 몰라서
+        <strong>계속 고생했더라구요</strong>
+      </p>
+
+      <div class="hook-box">
+        <div class="kicker">핵심 원리 단 하나</div>
+        <div class="big">ㅂㅂㅅㄱ</div>
+      </div>
+
+      <p class="promise">
+        다만 이거 하나는 약속해주세요,
+        <strong>꾸준히만 부탁드립니다…</strong>
       </p>
     </section>
 
-    <section class="card">
-      <h2><span class="step-num">2</span>하체·코어 중심의 짧은 움직임</h2>
-      <p>
-        오래 앉아 있는 시간이 긴 직장인이라면 하루 5~10분 정도의 가벼운 스트레칭과
-        코어 운동만으로도 체감 컨디션이 달라집니다.
-      </p>
-    </section>
+    <section class="cta-section">
+      <p class="cta-copy">꼭 해결하실 분만 눌러주세요</p>
+      <div class="cta-arrow">↓</div>
 
-    <section class="card">
-      <h2><span class="step-num">3</span>꾸준히 이어가는 홈 케어 루틴</h2>
-      <p>
-        일회성으로 무리하기보다, 부담 없는 시간대에 짧게라도 꾸준히 반복하는 것이
-        장기적인 관리에 도움이 됩니다. 필요에 따라 본인에게 맞는 홈 케어 기구를
-        함께 활용하는 분들도 늘고 있습니다.
-      </p>
-    </section>
-
-    <section class="cta-box">
-      <h2>관련 홈 케어 제품 구성 보기</h2>
-      <p>공식 스토어에서 상세 정보와 구성을 확인하실 수 있습니다.</p>
-      <a class="cta-btn" href="https://deepnormal.kr/product/%EB%B0%B0%EB%B6%80%EC%8B%A0%EA%B2%BD-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88-%EA%B0%90%EA%B0%81%ED%85%80/12/category/57/display/1/?utm_source=meta_bridge&utm_medium=note&utm_content=v1" rel="noopener">
-        공식몰 상세 정보 확인하기 →
+      <a
+        class="product-link"
+        href="https://deepnormal.kr/product/%EB%B0%B0%EB%B6%80%EC%8B%A0%EA%B2%BD-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88-%EA%B0%90%EA%B0%81%ED%85%80/12/category/57/display/1/?utm_source=meta_bridge&utm_medium=menscare&utm_content=v3"
+        rel="noopener"
+        aria-label="상세 페이지 이동"
+      >
+        <div class="product-card">
+          <img src="assets/product_shadow.jpg" alt="" />
+          <div class="vignette"></div>
+        </div>
       </a>
     </section>
-
-    <p class="foot">
-      본 페이지는 일상 건강·컨디션 관리를 위한 정보 안내 페이지입니다.<br />
-      개인별 생활 습관과 체감에는 차이가 있을 수 있습니다.
-    </p>
   </main>
 </body>
 </html>
